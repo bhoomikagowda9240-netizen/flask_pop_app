@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - Sirkar & Sons POS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .container {
+      margin-top: 40px;
+    }
+    h2 {
+      color: #006400;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    table {
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    th {
+      background-color: #006400;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Saved Transactions</h2>
+
+    {% if transactions and transactions|length > 0 %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Item Name</th>
+            <th>Carat</th>
+            <th>Gold Rate (₹)</th>
+            <th>Net Weight (gms)</th>
+            <th>Net Payable (₹)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for transaction in transactions %}
+          <tr>
+            <td>{{ transaction.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ transaction.item_name }}</td>
+            <td>{{ transaction.carat }}</td>
+            <td>{{ transaction.gold_rate }}</td>
+            <td>{{ transaction.net_weight }}</td>
+            <td>{{ transaction.net_payable }}</td>
+            <td>
+              <a href="{{ url_for('main.delete_transaction', id=transaction.id) }}" 
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Are you sure you want to delete this transaction?');">
+                Delete
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+      No transactions found yet.
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary">← Back to POS</a>
+    </div>
+  </div>
+
+  <footer>
